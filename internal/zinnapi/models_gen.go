@@ -44,6 +44,7 @@ type CatalogPlanList struct {
 
 // Site is the Site component schema.
 type Site struct {
+	ApplicationName       *string         `json:"application_name,omitempty"`
 	BlueprintID           *string         `json:"blueprint_id,omitempty"`
 	CdnVendor             *string         `json:"cdn_vendor,omitempty"`
 	ComputeServerID       *string         `json:"compute_server_id,omitempty"`
