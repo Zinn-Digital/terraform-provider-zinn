@@ -78,6 +78,7 @@ type Site struct {
 	Runtime               string          `json:"runtime"`
 	Seo                   json.RawMessage `json:"seo,omitempty"`
 	Server                json.RawMessage `json:"server"`
+	ServerRemoved         *bool           `json:"server_removed,omitempty"`
 	SiteMode              json.RawMessage `json:"site_mode,omitempty"`
 	Source                string          `json:"source"`
 	StackType             string          `json:"stack_type"`
