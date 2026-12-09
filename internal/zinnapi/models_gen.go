@@ -160,3 +160,114 @@ type DnsRecordList struct {
 	Page           PageMeta    `json:"page"`
 	SupportedTypes []string    `json:"supported_types,omitempty"`
 }
+
+// SiteCreate is the SiteCreate component schema.
+type SiteCreate struct {
+	Application              *string         `json:"application,omitempty"`
+	ApplicationLicenceKey    *string         `json:"application_licence_key,omitempty"`
+	ApplicationLicenceSource *string         `json:"application_licence_source,omitempty"`
+	BlueprintID              *string         `json:"blueprint_id,omitempty"`
+	CanonicalHost            *string         `json:"canonical_host,omitempty"`
+	CdnAccountID             *string         `json:"cdn_account_id,omitempty"`
+	CdnTier                  *string         `json:"cdn_tier,omitempty"`
+	CdnVendor                *string         `json:"cdn_vendor,omitempty"`
+	CreateMailbox            *bool           `json:"create_mailbox,omitempty"`
+	DeployTarget             *string         `json:"deploy_target,omitempty"`
+	DnsVendor                *string         `json:"dns_vendor,omitempty"`
+	FootprintAcknowledged    *bool           `json:"footprint_acknowledged,omitempty"`
+	ForceHttps               *bool           `json:"force_https,omitempty"`
+	Name                     *string         `json:"name,omitempty"`
+	OrgID                    *string         `json:"org_id,omitempty"`
+	PanelConnectionID        *string         `json:"panel_connection_id,omitempty"`
+	ParentSiteID             *string         `json:"parent_site_id,omitempty"`
+	PhpVersion               *string         `json:"php_version,omitempty"`
+	Plugins                  []string        `json:"plugins,omitempty"`
+	PrimaryDomain            *string         `json:"primary_domain,omitempty"`
+	ProductLine              string          `json:"product_line"`
+	RandomTheme              *bool           `json:"random_theme,omitempty"`
+	Region                   *string         `json:"region,omitempty"`
+	Runtime                  *string         `json:"runtime,omitempty"`
+	Schedule                 *string         `json:"schedule,omitempty"`
+	SiteBlueprintID          *string         `json:"site_blueprint_id,omitempty"`
+	SiteMode                 json.RawMessage `json:"site_mode,omitempty"`
+	SiteTagline              *string         `json:"site_tagline,omitempty"`
+	SiteTitle                *string         `json:"site_title,omitempty"`
+	Source                   *string         `json:"source,omitempty"`
+	StackType                *string         `json:"stack_type,omitempty"`
+	SubscriptionID           *string         `json:"subscription_id,omitempty"`
+	TemporaryDomain          *bool           `json:"temporary_domain,omitempty"`
+	Theme                    *string         `json:"theme,omitempty"`
+	TrialID                  *string         `json:"trial_id,omitempty"`
+	UseOwnDNS                *bool           `json:"use_own_dns,omitempty"`
+	WordpressSetID           *string         `json:"wordpress_set_id,omitempty"`
+	WpAdminEmail             *string         `json:"wp_admin_email,omitempty"`
+	WpAdminUsername          *string         `json:"wp_admin_username,omitempty"`
+	WpLocale                 *string         `json:"wp_locale,omitempty"`
+	WpTablePrefix            *string         `json:"wp_table_prefix,omitempty"`
+	WpVersion                *string         `json:"wp_version,omitempty"`
+}
+
+// SiteRename is the SiteRename component schema.
+type SiteRename struct {
+	Name string `json:"name"`
+}
+
+// DomainConnectRequest is the DomainConnectRequest component schema.
+type DomainConnectRequest struct {
+	Fqdn  string  `json:"fqdn"`
+	OrgID *string `json:"org_id,omitempty"`
+}
+
+// Mailbox is the Mailbox component schema.
+type Mailbox struct {
+	Address              string  `json:"address"`
+	ArchiveAvailable     bool    `json:"archive_available"`
+	ArchiveKeptUntil     *string `json:"archive_kept_until,omitempty"`
+	ArchiveState         string  `json:"archive_state"`
+	CreatedAt            string  `json:"created_at"`
+	CredentialChangedAt  *string `json:"credential_changed_at,omitempty"`
+	ID                   string  `json:"id"`
+	Local                string  `json:"local"`
+	MigrationAccessUntil *string `json:"migration_access_until,omitempty"`
+	PercentUsed          int64   `json:"percent_used"`
+	QuotaMB              int64   `json:"quota_mb"`
+	ReceiveEnabled       bool    `json:"receive_enabled"`
+	RecoveryEmail        *string `json:"recovery_email,omitempty"`
+	RecoveryVerified     *bool   `json:"recovery_verified,omitempty"`
+	SelfResetAvailable   *bool   `json:"self_reset_available,omitempty"`
+	SendEnabled          bool    `json:"send_enabled"`
+	SendSuspendedAt      *string `json:"send_suspended_at,omitempty"`
+	SendSuspendedReason  *string `json:"send_suspended_reason,omitempty"`
+	Status               string  `json:"status"`
+	SystemManaged        bool    `json:"system_managed"`
+	UsageCheckedAt       *string `json:"usage_checked_at,omitempty"`
+	UsedMB               int64   `json:"used_mb"`
+}
+
+// MailboxList is the MailboxList component schema.
+type MailboxList struct {
+	Data []Mailbox `json:"data"`
+	Page PageMeta  `json:"page"`
+}
+
+// MailboxCreate is the MailboxCreate component schema.
+type MailboxCreate struct {
+	Local    string  `json:"local"`
+	Password *string `json:"password,omitempty"`
+	Receive  *bool   `json:"receive,omitempty"`
+	Send     *bool   `json:"send,omitempty"`
+}
+
+// MailboxCreated is the MailboxCreated component schema.
+type MailboxCreated struct {
+	Chosen   *bool   `json:"chosen,omitempty"`
+	Mailbox  Mailbox `json:"mailbox"`
+	Password *string `json:"password"`
+}
+
+// MailboxUpdate is the MailboxUpdate component schema.
+type MailboxUpdate struct {
+	QuotaMB *int64 `json:"quota_mb,omitempty"`
+	Receive *bool  `json:"receive,omitempty"`
+	Send    *bool  `json:"send,omitempty"`
+}

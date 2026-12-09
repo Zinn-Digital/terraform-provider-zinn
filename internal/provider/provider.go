@@ -75,7 +75,7 @@ func (p *zinnProvider) Configure(ctx context.Context, req provider.ConfigureRequ
 }
 
 func (p *zinnProvider) Resources(_ context.Context) []func() resource.Resource {
-	return []func() resource.Resource{newDNSRecordResource}
+	return []func() resource.Resource{newDNSRecordResource, newSiteResource, newDomainResource, newMailboxResource}
 }
 
 func (p *zinnProvider) DataSources(_ context.Context) []func() datasource.DataSource {

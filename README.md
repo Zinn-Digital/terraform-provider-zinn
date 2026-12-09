@@ -23,6 +23,9 @@ provider "zinn" {} # api_key falls back to ZINN_API_KEY
 | data source | `zinn_sites` | yes |
 | data source | `zinn_domains` | yes |
 | resource | `zinn_dns_record` | yes |
+| resource | `zinn_site` | yes |
+| resource | `zinn_domain` | yes |
+| resource | `zinn_mailbox` | yes |
 
 ## Develop (in the monorepo)
 
