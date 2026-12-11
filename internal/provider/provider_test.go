@@ -44,6 +44,8 @@ func (f *fakeAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		io.WriteString(w, `{"data":[{"id":"p1","code":"agency_start","name":"Start","product_line":"agency","plan_version_id":"v1","plan_version":1,"recommended":true,"sort_order":1,"prices":[],"entitlements":{}}]}`)
 	case r.URL.Path == "/v1/domains/dom-1":
 		io.WriteString(w, `{"id":"dom-1","fqdn":"a.example","status":"active","ownership_mode":"external","auto_renew":false,"nameservers":[]}`)
+	case r.URL.Path == "/v1/compute/servers":
+		io.WriteString(w, `{"data":[{"id":"srv-1","name":"web-london","status":"active","power_state":"running","plan_code":"cx22","zone":"lon1","provider":"hetzner","operable":true}]}`)
 	case r.URL.Path == "/v1/domains":
 		if r.URL.Query().Get("cursor") == "" {
 			io.WriteString(w, `{"data":[{"id":"dom-1","fqdn":"a.example","status":"active","ownership_mode":"external","auto_renew":false,"nameservers":["ns1.example"]}],"page":{"has_more":true,"next_cursor":"c2"}}`)
@@ -137,6 +139,22 @@ func TestDomainsFollowsEveryPage(t *testing.T) {
 			Check: resource.ComposeAggregateTestCheckFunc(
 				resource.TestCheckResourceAttr("data.zinn_domains.all", "domains.#", "2"),
 				resource.TestCheckResourceAttr("data.zinn_domains.all", "domains.1.fqdn", "b.example"),
+			),
+		}},
+	})
+}
+
+func TestServersListsTheMachines(t *testing.T) {
+	srv := httptest.NewServer(&fakeAPI{records: map[string]map[string]any{}})
+	defer srv.Close()
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: factories,
+		Steps: []resource.TestStep{{
+			Config: providerBlock(srv.URL, "zk_test") + `data "zinn_servers" "all" {}`,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				resource.TestCheckResourceAttr("data.zinn_servers.all", "servers.#", "1"),
+				resource.TestCheckResourceAttr("data.zinn_servers.all", "servers.0.power_state", "running"),
+				resource.TestCheckResourceAttr("data.zinn_servers.all", "servers.0.operable", "true"),
 			),
 		}},
 	})

@@ -79,5 +79,5 @@ func (p *zinnProvider) Resources(_ context.Context) []func() resource.Resource {
 }
 
 func (p *zinnProvider) DataSources(_ context.Context) []func() datasource.DataSource {
-	return []func() datasource.DataSource{newRegionsDataSource, newPlansDataSource, newSitesDataSource, newDomainsDataSource}
+	return []func() datasource.DataSource{newRegionsDataSource, newPlansDataSource, newSitesDataSource, newDomainsDataSource, newServersDataSource}
 }
