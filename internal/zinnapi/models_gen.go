@@ -155,6 +155,7 @@ type DnsRecordWrite struct {
 
 // DnsRecordList is the DnsRecordList component schema.
 type DnsRecordList struct {
+	ApexAlias      *bool       `json:"apex_alias,omitempty"`
 	Data           []DnsRecord `json:"data"`
 	Hosted         *bool       `json:"hosted,omitempty"`
 	Page           PageMeta    `json:"page"`
