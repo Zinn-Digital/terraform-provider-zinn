@@ -10,7 +10,7 @@ import (
 
 // ---- zinn_servers -------------------------------------------------------------------------------
 //
-// Read-only on purpose (P4-171): ordering a server spends money and resizing or powering one is an
+// Read-only on purpose: ordering a server spends money and resizing or powering one is an
 // operational act, so neither is a Terraform resource. The list is for wiring a server's id and
 // state into other configuration; order one in the dashboard or with `orderComputeServer`.
 
