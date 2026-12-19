@@ -231,6 +231,7 @@ type Mailbox struct {
 	Local                string  `json:"local"`
 	MigrationAccessUntil *string `json:"migration_access_until,omitempty"`
 	PercentUsed          int64   `json:"percent_used"`
+	QuotaCeilingMB       int64   `json:"quota_ceiling_mb"`
 	QuotaMB              int64   `json:"quota_mb"`
 	ReceiveEnabled       bool    `json:"receive_enabled"`
 	RecoveryEmail        *string `json:"recovery_email,omitempty"`
