@@ -175,6 +175,7 @@ type SiteCreate struct {
 	CreateMailbox            *bool           `json:"create_mailbox,omitempty"`
 	DeployTarget             *string         `json:"deploy_target,omitempty"`
 	DnsVendor                *string         `json:"dns_vendor,omitempty"`
+	DrupalMajor              *int64          `json:"drupal_major,omitempty"`
 	FootprintAcknowledged    *bool           `json:"footprint_acknowledged,omitempty"`
 	ForceHttps               *bool           `json:"force_https,omitempty"`
 	Name                     *string         `json:"name,omitempty"`
