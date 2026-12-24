@@ -121,6 +121,7 @@ type Domain struct {
 	Sld                   string   `json:"sld"`
 	Status                string   `json:"status"`
 	Tld                   string   `json:"tld"`
+	TransferSentAt        *string  `json:"transfer_sent_at,omitempty"`
 	UpdatedAt             *string  `json:"updated_at,omitempty"`
 }
 
