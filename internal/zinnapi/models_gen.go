@@ -165,6 +165,7 @@ type DnsRecordList struct {
 
 // SiteCreate is the SiteCreate component schema.
 type SiteCreate struct {
+	AiBuildID                *string         `json:"ai_build_id,omitempty"`
 	Application              *string         `json:"application,omitempty"`
 	ApplicationLicenceKey    *string         `json:"application_licence_key,omitempty"`
 	ApplicationLicenceSource *string         `json:"application_licence_source,omitempty"`
