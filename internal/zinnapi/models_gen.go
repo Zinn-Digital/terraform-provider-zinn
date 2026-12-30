@@ -116,6 +116,7 @@ type Domain struct {
 	RegistrarLock         *bool    `json:"registrar_lock,omitempty"`
 	RenewYears            int64    `json:"renew_years"`
 	RenewalBlocker        *string  `json:"renewal_blocker,omitempty"`
+	RenewsWithUs          *bool    `json:"renews_with_us,omitempty"`
 	SiteID                *string  `json:"site_id,omitempty"`
 	SiteServes            *bool    `json:"site_serves,omitempty"`
 	Sld                   string   `json:"sld"`
