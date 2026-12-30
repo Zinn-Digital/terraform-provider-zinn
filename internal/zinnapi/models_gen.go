@@ -86,6 +86,7 @@ type Site struct {
 	StatusReason          *string         `json:"status_reason,omitempty"`
 	SubscriptionID        *string         `json:"subscription_id,omitempty"`
 	UpdatedAt             *string         `json:"updated_at,omitempty"`
+	WordpressRemoved      *bool           `json:"wordpress_removed,omitempty"`
 }
 
 // SitePage is the SitePage component schema.
