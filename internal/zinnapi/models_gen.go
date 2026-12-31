@@ -46,6 +46,7 @@ type CatalogPlanList struct {
 type Site struct {
 	ApplicationName       *string         `json:"application_name,omitempty"`
 	BlueprintID           *string         `json:"blueprint_id,omitempty"`
+	BlueprintNotStarted   *bool           `json:"blueprint_not_started,omitempty"`
 	CdnVendor             *string         `json:"cdn_vendor,omitempty"`
 	ComputeServerID       *string         `json:"compute_server_id,omitempty"`
 	CreatedAt             string          `json:"created_at"`
