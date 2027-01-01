@@ -60,6 +60,7 @@ type Site struct {
 	EnforcementError      *string         `json:"enforcement_error,omitempty"`
 	FailedActivity        *string         `json:"failed_activity,omitempty"`
 	FailedStep            *string         `json:"failed_step,omitempty"`
+	FirstCopy             json.RawMessage `json:"first_copy,omitempty"`
 	ID                    string          `json:"id"`
 	Install               json.RawMessage `json:"install,omitempty"`
 	MigrationHold         *string         `json:"migration_hold,omitempty"`
